@@ -1,0 +1,514 @@
+/* V2 — ana sayfa tipografisi, kart yüzeyleri ve bölüm ritmi. */
+body.homepage {
+  --home-interface-title: clamp(1.48rem, 1.14rem + 1.18vw, 2.18rem);
+  --home-interface-card-title: clamp(1rem, .93rem + .32vw, 1.19rem);
+  --home-interface-body: clamp(.875rem, .83rem + .2vw, 1rem);
+  --home-interface-muted: #34516d;
+  --home-interface-heading-gap: clamp(15px, 1.9vw, 26px);
+  --home-service-padding: clamp(10px, 1.32vw, 19px);
+  --home-interface-pad: clamp(14px, 1.65vw, 24px);
+  --home-interface-card-radius: 16px;
+  --home-interface-panel-radius: 21px;
+  --home-interface-paper: linear-gradient(150deg, #fff 24%, #f1f6fc);
+  --home-interface-stroke: #cfdeed;
+  --home-interface-shadow: 0 5px 15px rgba(16, 45, 78, .07);
+  --home-interface-dark-shadow: 0 8px 22px rgba(2, 16, 31, .15);
+}
+
+/* The slide track and controls keep their existing layout and motion. */
+.homepage .sector-hero-kicker {
+  letter-spacing: .135em;
+}
+
+.homepage .sector-hero-title {
+  letter-spacing: -.04em;
+}
+
+/* Section titles share a pair of restrained rules across both surfaces. */
+.homepage :is(.home-activities-intro, .home-popular, .steps-heading, .why-section .section-heading) h2 {
+  --home-heading-rule: #3989bb;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 2vw, 27px);
+  margin: 0;
+  font-size: var(--home-interface-title);
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -.037em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.homepage :is(.home-activities-intro, .home-popular) h2 {
+  --home-heading-rule: #52afe3;
+}
+
+.homepage :is(.home-activities-intro, .home-popular, .steps-heading, .why-section .section-heading) h2::before,
+.homepage :is(.home-activities-intro, .home-popular, .steps-heading, .why-section .section-heading) h2::after {
+  position: static;
+  min-width: 12px;
+  height: 1px;
+  flex: 0 1 64px;
+  background: linear-gradient(90deg, transparent, var(--home-heading-rule));
+  content: "";
+}
+
+.homepage :is(.home-activities-intro, .home-popular, .steps-heading, .why-section .section-heading) h2::after {
+  transform: rotate(180deg);
+}
+
+.homepage .home-activities-intro {
+  gap: 9px;
+  margin-block-end: var(--home-interface-heading-gap);
+}
+
+.homepage .home-activities-intro p {
+  max-width: 78ch;
+  font-size: var(--home-interface-body);
+  line-height: 1.62;
+  text-wrap: balance;
+}
+
+.homepage .home-popular h2.home-popular-title {
+  margin-block-end: var(--home-interface-heading-gap);
+}
+
+.homepage .steps-heading,
+.homepage .why-section .section-heading {
+  margin-block-end: var(--home-interface-heading-gap);
+}
+
+.homepage .why-section .section-heading {
+  display: block;
+}
+
+/* Let the white strip overlap the hero fade while the navy surfaces meet below it. */
+.homepage .home-service-standards {
+  --service-overlap: clamp(1px, .84vw - 3px, 9px);
+  padding-block: var(--home-service-padding);
+}
+
+.homepage .home-service-standards-list {
+  --service-line: #d4e1ee;
+  position: relative;
+  z-index: 1;
+  min-height: 80px;
+  margin-block-start: calc(0px - var(--home-service-padding) - var(--service-overlap));
+  border-color: var(--service-line);
+  border-radius: var(--home-interface-card-radius);
+  background: linear-gradient(115deg, #fff, #f4f8fc);
+  box-shadow: var(--home-interface-dark-shadow);
+}
+
+.homepage .home-service-standards-list li {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: clamp(8px, 1vw, 14px);
+  padding-block: clamp(12px, 1.22vw, 17px);
+}
+
+.homepage .home-service-standards-list li + li {
+  border-color: var(--service-line);
+}
+
+.homepage .home-service-standards-list svg {
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  border-radius: 10px;
+  color: #086eaf;
+  background: #e8f3fc;
+}
+
+.homepage .home-service-standards-list h3 {
+  color: var(--home-ink);
+  font-size: clamp(.875rem, .83rem + .24vw, 1rem);
+  letter-spacing: -.012em;
+}
+
+.homepage .home-service-standards-list p {
+  color: var(--home-interface-muted);
+  line-height: 1.48;
+}
+
+/* Existing photos and their framing are supplied by the visual stylesheet. */
+.homepage .home-activities {
+  /* Match the measured gap between the quote steps and the catalogue. */
+  padding-block: calc(clamp(27px, 3.3vw, 47px) - var(--home-service-padding)) clamp(26px, 3.02vw, 44px);
+}
+
+.homepage .home-activities-grid {
+  gap: clamp(12px, 1.66vw, 24px);
+}
+
+.homepage :is(.home-activity-card, .home-popular-chip) {
+  border-color: var(--home-interface-stroke);
+  border-radius: var(--home-interface-card-radius);
+  background: var(--home-interface-paper);
+  box-shadow: var(--home-interface-dark-shadow);
+}
+
+.homepage .home-activity-card {
+  row-gap: 9px;
+  padding-block: var(--home-interface-pad);
+  padding-inline-start: var(--home-interface-pad);
+}
+
+.homepage .home-activity-title {
+  font-size: var(--home-interface-card-title);
+  line-height: 1.24;
+  letter-spacing: -.024em;
+}
+
+.homepage .home-activity-card p {
+  color: #2d4864;
+  font-size: .875rem;
+  line-height: 1.53;
+}
+
+.homepage .home-activity-brands span {
+  padding-inline: 7px;
+  border-radius: 5px;
+  color: #285174;
+  background: #e5eff9;
+  font-size: .72rem;
+  font-weight: 650;
+}
+
+.homepage .home-activity-arrow {
+  border-color: #c2d7eb;
+  color: #155595;
+}
+
+.homepage .home-popular-chip span {
+  padding: 8px 9px;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+.homepage .home-popular-arrow {
+  border-radius: 12px;
+}
+
+/* Number and icon establish the rhythm of the three process stages. */
+.homepage .steps-band .step-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "icon number" "copy copy";
+  align-content: start;
+  gap: 11px 10px;
+  padding: var(--home-interface-pad);
+  border-color: var(--home-interface-stroke);
+  border-radius: var(--home-interface-card-radius);
+  background: var(--home-interface-paper);
+  box-shadow: var(--home-interface-shadow);
+}
+
+.homepage .steps-band .step-number {
+  grid-area: number;
+  width: auto;
+  min-width: 33px;
+  height: 27px;
+  padding-inline: 7px;
+  border-radius: 7px;
+  color: #285174;
+  background: #e5eff9;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+.homepage .steps-band .step-icon {
+  grid-area: icon;
+  width: 41px;
+  height: 41px;
+  padding: 8px;
+  border-radius: 11px;
+  color: #175a9f;
+  background: #eaf3fc;
+}
+
+.homepage .steps-band .step-copy {
+  grid-area: copy;
+}
+
+.homepage .steps-band .step-connector {
+  color: #3b76a5;
+}
+
+.homepage :is(.steps-band .step-copy, .why-section .why-card) h3 {
+  margin-block-end: 6px;
+  font-size: var(--home-interface-card-title);
+  line-height: 1.28;
+  letter-spacing: -.023em;
+  text-wrap: balance;
+}
+
+.homepage :is(.steps-band .step-copy, .why-section .why-card) p {
+  color: var(--home-interface-muted);
+  font-size: .875rem;
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+
+/* Catalogue and closing panels sit on the existing dark backgrounds. */
+.homepage .catalog-banner-section {
+  padding-block-end: clamp(20px, 2.65vw, 38px);
+}
+
+.homepage :is(.catalog-banner, .home-closing-panel) {
+  border-color: #345775;
+  border-radius: var(--home-interface-panel-radius);
+  box-shadow: var(--home-interface-dark-shadow);
+}
+
+.homepage .catalog-banner {
+  min-height: 248px;
+  padding: clamp(19px, 2.75vw, 39px);
+}
+
+.homepage :is(.catalog-banner, .home-closing-copy) h2 {
+  font-size: clamp(1.47rem, 1.12rem + 1.18vw, 2.25rem);
+  font-weight: 760;
+  line-height: 1.13;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.homepage :is(.catalog-banner, .home-closing-copy) p {
+  color: #d2e2f2;
+  font-size: var(--home-interface-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.homepage .catalog-banner p {
+  margin-block: 11px 18px;
+}
+
+.homepage .catalog-banner .catalog-action {
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 9px;
+}
+
+/* Keep the featured tile and existing responsive Bento grid. */
+.homepage main > .why-section {
+  padding-block: clamp(12px, 1.48vw, 21px) clamp(18px, 2.14vw, 30px);
+}
+
+.homepage .why-section .why-card {
+  padding: var(--home-interface-pad);
+  border-color: var(--home-interface-stroke);
+  border-radius: var(--home-interface-card-radius);
+  background: var(--home-interface-paper);
+  box-shadow: var(--home-interface-shadow);
+}
+
+.homepage .why-section .why-card-icon {
+  width: clamp(32px, 2.92vw, 42px);
+  height: auto;
+  padding: 7px;
+  border-radius: 10px;
+  color: #175a9f;
+  background: #eaf3fc;
+}
+
+.homepage .why-section .why-card-label {
+  margin-block-end: 6px;
+  color: #245d93;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: .015em;
+}
+
+.homepage .why-section .why-card-featured {
+  gap: 17px;
+  padding: clamp(20px, 2.7vw, 39px);
+  border-color: #375974;
+  background: radial-gradient(ellipse at 96% 105%, #19476c, transparent 63%),
+    linear-gradient(145deg, #0b233d, #07182b 70%);
+}
+
+.homepage .why-section .why-card-featured .why-card-icon {
+  width: 47px;
+  padding: 9px;
+  color: #8bd7ff;
+  background: #1b3c5a;
+}
+
+.homepage .why-section .why-card-featured .why-card-label {
+  color: #8bd7ff;
+}
+
+.homepage .why-section .why-card-featured h3 {
+  margin-block-end: 12px;
+  font-size: clamp(1.46rem, 1.07rem + 1.12vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.037em;
+}
+
+.homepage .why-section .why-card-featured p {
+  color: #d2e2f2;
+}
+
+.homepage .home-closing {
+  padding-block: clamp(14px, 1.8vw, 26px) clamp(22px, 2.4vw, 35px);
+}
+
+.homepage .home-closing-panel {
+  min-height: 136px;
+  padding: clamp(20px, 2.75vw, 39px);
+}
+
+.homepage .home-closing-copy p {
+  margin-block-start: 9px;
+}
+
+@media (max-width: 800px) {
+  .homepage .steps-band .step-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon copy number";
+    align-items: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .homepage .home-service-standards-list li:nth-child(n + 3) {
+    border-block-start-color: var(--service-line);
+  }
+}
+
+@media (max-width: 640px) {
+  .homepage :is(.home-activities-intro, .home-popular, .steps-heading, .why-section .section-heading) h2::before,
+  .homepage :is(.home-activities-intro, .home-popular, .steps-heading, .why-section .section-heading) h2::after {
+    flex-basis: clamp(18px, 5.5vw, 27px);
+  }
+
+  .homepage .catalog-banner .catalog-action {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+
+  .homepage .home-service-standards-list li {
+    grid-template-columns: 29px minmax(0, 1fr);
+    gap: 8px;
+    padding: 11px 8px;
+  }
+
+  .homepage .home-service-standards-list svg {
+    width: 29px;
+    height: 29px;
+    padding: 5px;
+    border-radius: 8px;
+  }
+
+  .homepage .home-activity-head {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .homepage .home-activity-card {
+    padding-inline-end: 28%;
+  }
+
+  .homepage :is(.catalog-banner, .home-closing-panel) {
+    border-radius: var(--home-interface-card-radius);
+  }
+}
+
+/* Feedback is limited to the home content, including the slider controls. */
+.homepage .home-activity-card:is(:hover, :focus-visible),
+.homepage .home-popular .home-popular-chip:is(:hover, :focus-visible) {
+  border-color: #78afd7;
+  background: var(--home-interface-paper);
+  box-shadow: var(--home-interface-dark-shadow);
+}
+
+.homepage main :is(.home-hero-button--primary, .catalog-action-primary)[href],
+.homepage main :is(.home-hero-button--primary, .catalog-action-primary)[href]:is(:hover, :focus-visible) {
+  border-color: #387ac3;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), transparent 74%) var(--home-cta-fill, #0755ba);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .12), 0 4px 14px rgba(0, 56, 136, .19);
+}
+
+.homepage main :is(.home-hero-button--primary, .catalog-action-primary)[href]:is(:hover, :focus-visible) {
+  --home-cta-fill: #0960c4;
+  border-color: #68acdf;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .2), 0 5px 16px rgba(11, 88, 174, .28);
+}
+
+.homepage main :is(.home-hero-button--products, .catalog-action:not(.catalog-action-primary))[href]:is(:hover, :focus-visible) {
+  border-color: #78b8e1;
+  background-color: #1a4163;
+  box-shadow: 0 0 0 1px rgba(116, 180, 227, .13);
+}
+
+.homepage .home-popular-arrow:not([aria-disabled="true"]):is(:hover, :focus-visible),
+.homepage .sector-hero-controls > .sector-hero-control:is(:hover, :focus-visible) {
+  background-color: #204561;
+}
+
+.homepage :is(.catalog-banner, .home-closing-panel) {
+  box-shadow: inset 0 1px rgba(181, 222, 251, .15),
+    0 9px 21px rgba(6, 24, 47, .17);
+}
+
+.homepage .catalog-banner {
+  border-color: #3b5e7b;
+}
+
+.homepage .home-closing-panel {
+  border-color: #406684;
+}
+
+.homepage .home-popular-studio {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .homepage :is(.home-activity-card, .home-popular-chip, .home-popular-arrow),
+  .homepage main :is(.home-hero-button, .catalog-action),
+  .homepage .sector-hero-controls > .sector-hero-control {
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 220ms ease;
+  }
+
+  .homepage .sector-hero-dots button::before {
+    transition: background-color 200ms ease;
+  }
+
+  .homepage .home-is-revealing:not(:focus-within) {
+    animation: home-section-enter 340ms cubic-bezier(.2, .7, .3, 1);
+  }
+
+  @keyframes home-section-enter {
+    from {
+      opacity: .87;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .homepage .home-activity-card {
+    transition: transform 240ms cubic-bezier(.2, .7, .3, 1), border-color 200ms ease, box-shadow 220ms ease;
+  }
+
+  .homepage .home-activity-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 23px rgba(2, 16, 31, .25);
+  }
+
+  .homepage .home-popular-studio img {
+    transition: transform 250ms cubic-bezier(.2, .7, .3, 1);
+  }
+
+  .homepage .home-popular-chip:hover .home-popular-studio img {
+    transform: scale(1.045);
+  }
+}

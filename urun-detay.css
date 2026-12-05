@@ -1,0 +1,244 @@
+/* Kurumsal sayfayla hizalanan V2 menüsü. */
+.product-detail-page .site-header {
+  --vk-header-ink: #f2f8ff;
+  --vk-header-surface: #041325;
+  --vk-header-rule: #071a2e;
+  --vk-header-divider: #39546f;
+  --vk-header-hover: #173653;
+  --vk-header-blue-top: #087bd5;
+  --vk-header-blue-bottom: #064dbd;
+  background: linear-gradient(180deg, #041325, #071a2e);
+  box-shadow: 0 4px 20px rgba(2, 12, 25, .24);
+}
+
+.product-detail-page .site-header .header-inner {
+  min-height: 64px;
+}
+
+.product-detail-page .site-header .brand {
+  position: relative;
+  flex-basis: clamp(248px, 24vw, 350px);
+  width: clamp(248px, 24vw, 350px);
+  aspect-ratio: 900 / 138;
+  overflow: clip;
+}
+
+/* The approved logo includes transparent space above and below the artwork. */
+.product-detail-page .site-header .brand picture {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(-100% * 40 / 138);
+}
+
+.product-detail-page .site-header .primary-nav {
+  gap: clamp(4px, .55vw, 12px);
+}
+
+.product-detail-page .site-header .primary-nav .nav-link {
+  padding-inline: 10px;
+}
+
+.product-detail-page .site-header .nav-link:hover {
+  color: #ccf2ff;
+}
+
+.product-detail-page .site-header .primary-nav .nav-link.active:not(.home-header-quote) {
+  border-radius: 7px;
+  color: #e7f7ff;
+  background: #0e2945;
+  box-shadow: inset 0 -2px #48caff;
+}
+
+.product-detail-page .site-header .nav-dropdown .dropdown-menu {
+  background: #0d2742;
+  box-shadow: 0 14px 36px rgba(0, 9, 22, .35);
+}
+
+.product-detail-page .site-header .dropdown-menu .dropdown-section {
+  border-color: #365673;
+  background: #142f4c;
+}
+
+.product-detail-page .site-header .dropdown-menu .dropdown-section a {
+  color: #dceafb;
+}
+
+.product-detail-page .site-header :is(.dropdown-heading, .dropdown-all) {
+  color: #f2f8ff;
+}
+
+.product-detail-page .site-header .dropdown-menu a:hover {
+  color: #d4f3ff;
+  background: #1a3a59;
+}
+
+@media (max-width: 1279px) {
+  .product-detail-page .site-header .brand {
+    flex-basis: min(340px, 61vw);
+    width: min(340px, 61vw);
+  }
+
+  .product-detail-page .site-header :is(.primary-nav, .menu-toggle) {
+    border-color: #345572;
+    background: #112d48;
+  }
+
+  .product-detail-page .site-header .primary-nav {
+    max-height: calc(100dvh - 110px);
+  }
+}
+
+@media (max-width: 640px) {
+  .product-detail-page .site-header .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 64px minmax(40px, auto);
+    min-height: 109px;
+    column-gap: 10px;
+    padding-block-end: 5px;
+  }
+
+  .product-detail-page .site-header .brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: min(100%, 340px);
+    margin-block: 0;
+  }
+
+  .product-detail-page .site-header .menu-toggle {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .product-detail-page .site-header .home-header-quote-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    margin: 0;
+    padding: 0;
+  }
+
+  .product-detail-page .site-header .home-header-quote-wrap::before {
+    content: none;
+  }
+
+  .product-detail-page .site-header .primary-nav {
+    max-height: calc(100dvh - 126px);
+  }
+}
+
+/* Ürün detay sayfalarının ortak giriş ve içerik stilleri. */
+.product-detail-page {
+  --vk-ink: #0a203b;
+  --vk-copy: #334a65;
+  --vk-rule: #d7e4f0;
+  --vk-soft: #f4f8fd;
+  --vk-card-radius: 14px;
+}
+
+.product-detail-page :is(main, .site-footer) {
+  --vk-content-width: min(1200px, calc(100% - 2 * var(--vk-gutter)));
+}
+
+.product-detail-page main {
+  background: var(--vk-soft);
+}
+
+.product-detail-page .interior-hero {
+  border-bottom: 0;
+  background: #071a2e;
+}
+
+.product-detail-page .interior-hero-inner {
+  padding-block: clamp(20px, 2.5vw, 34px);
+}
+
+.product-detail-page .breadcrumbs {
+  color: #bbd1e6;
+}
+
+.product-detail-page .breadcrumbs a,
+.product-detail-page .interior-hero .page-lead {
+  color: #e0ecf9;
+}
+
+.product-detail-page .interior-hero h1 {
+  color: #f3f8ff;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.product-detail-page .interior-hero h1::after {
+  content: none;
+}
+
+.product-detail-page .interior-hero .page-lead {
+  margin-block-start: 10px;
+}
+
+.product-detail-page main :is(.button-primary, .button-dark) {
+  border: 1px solid #397bc4;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(180deg, #0876cc, #064dbd);
+}
+
+.product-detail-page main :is(.button-primary, .button-dark):hover {
+  background: #084ea8;
+}
+
+.product-detail-page .interior-hero .button-outline {
+  border-color: #53738e;
+  border-radius: 9px;
+  color: #eef6ff;
+  background: #102c47;
+}
+
+.product-detail-page .interior-hero .button-outline:hover {
+  background: #1a3b5b;
+}
+
+.product-detail-page :is(.site-header, .interior-hero) :is(a, button):focus-visible {
+  outline: 2px solid #8bdcff;
+  outline-offset: 3px;
+}
+
+
+.product-detail-page .interior-hero-art {
+  border-color: #34506b;
+  box-shadow: none;
+}
+
+.product-detail-page .product-main-copy > h3 {
+  margin-block: 22px 10px;
+}
+
+.product-detail-page .featured-quote-item {
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid #d7e4f0;
+  border-radius: 10px;
+  background: #eaf3ff;
+}
+
+.product-detail-page .featured-quote-item:target {
+  border-color: #82add8;
+}
+
+.product-detail-page .featured-quote-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 14px;
+}
+
+.product-detail-page .featured-quote-content strong {
+  font-weight: var(--vk-heading-weight);
+}
+
+@media (max-width: 640px) {
+  .product-detail-page .product-main-copy .check-list [id] {
+    scroll-margin-block-start: 36px;
+  }
+}

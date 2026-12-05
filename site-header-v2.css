@@ -1,0 +1,134 @@
+/* Katalog ve sistem sayfalarında kullanılan ortak V2 üst menüsü. */
+.site-header-v2 .site-header {
+  --vk-header-ink: #f2f8ff;
+  --vk-header-surface: #041325;
+  --vk-header-rule: #071a2e;
+  --vk-header-divider: #39546f;
+  --vk-header-hover: #173653;
+  --vk-header-blue-top: #087bd5;
+  --vk-header-blue-bottom: #064dbd;
+  background: linear-gradient(180deg, #041325, #071a2e);
+  box-shadow: 0 4px 20px rgba(2, 12, 25, .24);
+}
+
+.site-header-v2 .site-header .header-inner {
+  min-height: 64px;
+}
+
+.site-header-v2 .site-header .brand {
+  position: relative;
+  flex-basis: clamp(248px, 24vw, 350px);
+  width: clamp(248px, 24vw, 350px);
+  aspect-ratio: 900 / 138;
+  overflow: clip;
+}
+
+/* The approved logo includes transparent space above and below the artwork. */
+.site-header-v2 .site-header .brand picture {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(-100% * 40 / 138);
+}
+
+.site-header-v2 .site-header .primary-nav {
+  gap: clamp(4px, .55vw, 12px);
+}
+
+.site-header-v2 .site-header .primary-nav .nav-link {
+  padding-inline: 10px;
+}
+
+.site-header-v2 .site-header .nav-link:hover {
+  color: #ccf2ff;
+}
+
+.site-header-v2 .site-header .primary-nav .nav-link.active:not(.home-header-quote) {
+  border-radius: 7px;
+  color: #e7f7ff;
+  background: #0e2945;
+  box-shadow: inset 0 -2px #48caff;
+}
+
+.site-header-v2 .site-header .nav-dropdown .dropdown-menu {
+  background: #0d2742;
+  box-shadow: 0 14px 36px rgba(0, 9, 22, .35);
+}
+
+.site-header-v2 .site-header .dropdown-menu .dropdown-section {
+  border-color: #365673;
+  background: #142f4c;
+}
+
+.site-header-v2 .site-header .dropdown-menu .dropdown-section a {
+  color: #dceafb;
+}
+
+.site-header-v2 .site-header :is(.dropdown-heading, .dropdown-all) {
+  color: #f2f8ff;
+}
+
+.site-header-v2 .site-header .dropdown-menu a:hover {
+  color: #d4f3ff;
+  background: #1a3a59;
+}
+
+@media (max-width: 1279px) {
+  .site-header-v2 .site-header .brand {
+    flex-basis: min(340px, 61vw);
+    width: min(340px, 61vw);
+  }
+
+  .site-header-v2 .site-header :is(.primary-nav, .menu-toggle) {
+    border-color: #345572;
+    background: #112d48;
+  }
+
+  .site-header-v2 .site-header .primary-nav {
+    max-height: calc(100dvh - 110px);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header-v2 .site-header .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 64px minmax(40px, auto);
+    min-height: 109px;
+    column-gap: 10px;
+    padding-block-end: 5px;
+  }
+
+  .site-header-v2 .site-header .brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: min(100%, 340px);
+    margin-block: 0;
+  }
+
+  .site-header-v2 .site-header .menu-toggle {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .site-header-v2 .site-header .home-header-quote-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header-v2 .site-header .home-header-quote-wrap::before {
+    content: none;
+  }
+
+  .site-header-v2 .site-header .primary-nav {
+    max-height: calc(100dvh - 126px);
+  }
+}
+
+.site-header-v2 .site-header :is(a, button):focus-visible {
+  outline: 2px solid #8bdcff;
+  outline-offset: 3px;
+}

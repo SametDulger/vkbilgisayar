@@ -1,78 +1,85 @@
 (() => {
-  "use strict";
+  'use strict';
 
-  const controls = document.querySelector("[data-guide-directory-controls]");
-  if (!controls) return;
+  const directory = document.querySelector('.guide-index');
+  if (!directory) return;
 
-  const search = controls.querySelector("[data-guide-search]");
-  const categorySections = Array.from(document.querySelectorAll("[data-guide-section]"));
-  const empty = document.querySelector("[data-guide-empty]");
-  const pageSize = 6;
+  const controls = directory.querySelector('[data-guide-directory-controls]');
+  const search = controls.querySelector('[data-guide-search]');
+  const field = controls.querySelector('[data-guide-field]');
+  const results = directory.querySelector('[data-guide-results]');
+  const section = directory.querySelector('#guide-results');
+  const heading = directory.querySelector('#guide-results-title');
+  const count = directory.querySelector('[data-guide-count]');
+  const empty = directory.querySelector('[data-guide-empty]');
+  const clear = directory.querySelector('[data-guide-clear]');
+  const pager = directory.querySelector('[data-guide-pagination]');
+  const previous = pager.querySelector('[data-guide-prev]');
+  const next = pager.querySelector('[data-guide-next]');
+  const pageLabel = pager.querySelector('[data-guide-page]');
+  const pageSize = 9;
+  let page = 1;
 
-  const normalize = (value) => String(value || "")
-    .toLocaleLowerCase("tr-TR")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/ı/g, "i");
+  const normalize = (value) => value.toLocaleLowerCase('tr-TR')
+    .normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').trim();
 
-  const groups = categorySections.map((section) => {
-    const cards = Array.from(section.querySelectorAll(".principle-card"));
-    const pager = section.querySelector("[data-guide-pagination]");
-    return {
-      section,
-      name: section.dataset.guideName || "Rehber kategorisi",
-      cards,
-      pager,
-      previous: pager?.querySelector("[data-guide-prev]"),
-      next: pager?.querySelector("[data-guide-next]"),
-      label: pager?.querySelector("[data-guide-page]"),
-      page: 1,
-      matches: cards
-    };
-  });
-
-  function renderGroup(group, term) {
-    group.matches = group.cards.filter((card) => !term || normalize(card.textContent).includes(term));
-    const pageCount = Math.max(1, Math.ceil(group.matches.length / pageSize));
-    group.page = Math.min(Math.max(1, group.page), pageCount);
-    const start = (group.page - 1) * pageSize;
-    const visible = new Set(group.matches.slice(start, start + pageSize));
-
-    group.cards.forEach((card) => { card.hidden = !visible.has(card); });
-    group.section.hidden = group.matches.length === 0;
-    if (group.pager) group.pager.hidden = group.matches.length <= pageSize;
-    if (group.label) group.label.textContent = `Sayfa ${group.page} / ${pageCount}`;
-    if (group.previous) group.previous.disabled = group.page <= 1;
-    if (group.next) group.next.disabled = group.page >= pageCount;
-  }
+  // Index every guide once, including cards that other pages will hide.
+  const entries = Array.from(results.querySelectorAll('.principle-card'), (card) => ({
+    card,
+    area: card.dataset.guideCategory,
+    text: normalize([
+      card.querySelector('h3').textContent,
+      card.querySelector('p').textContent,
+    ].join(' ')),
+  }));
 
   function render() {
-    const term = normalize(search?.value).trim();
-    let totalMatches = 0;
+    const term = normalize(search.value);
+    const area = field.value;
+    let total = 0;
+    const start = (page - 1) * pageSize;
 
-    groups.forEach((group) => {
-      renderGroup(group, term);
-      totalMatches += group.matches.length;
-    });
+    for (const { card, area: category, text } of entries) {
+      const match = (!area || category === area) && text.includes(term);
+      const visible = match && total >= start && total < start + pageSize;
+      card.hidden = !visible;
+      if (match) total += 1;
+    }
 
-    if (empty) empty.hidden = totalMatches !== 0;
+    const pageCount = Math.max(1, Math.ceil(total / pageSize));
+    count.textContent = total + ' rehber';
+    clear.hidden = !(term || area);
+    results.hidden = total === 0;
+    empty.hidden = total !== 0;
+    pager.hidden = pageCount === 1;
+    previous.disabled = page <= 1;
+    next.disabled = page >= pageCount;
+    pageLabel.textContent = 'Sayfa ' + page + ' / ' + pageCount;
   }
 
-  groups.forEach((group) => {
-    group.previous?.addEventListener("click", () => {
-      group.page -= 1;
-      render();
-    });
-    group.next?.addEventListener("click", () => {
-      group.page += 1;
-      render();
-    });
-  });
-
-  search?.addEventListener("input", () => {
-    groups.forEach((group) => { group.page = 1; });
+  function resetPage() {
+    page = 1;
     render();
+  }
+
+  function turnPage(offset) {
+    page += offset;
+    render();
+    heading.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  search.addEventListener('input', resetPage);
+  field.addEventListener('change', resetPage);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    field.value = '';
+    resetPage();
+    search.focus();
   });
+  previous.addEventListener('click', () => turnPage(-1));
+  next.addEventListener('click', () => turnPage(1));
 
   render();
+  controls.hidden = false;
 })();

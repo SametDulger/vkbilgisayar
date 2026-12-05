@@ -52,26 +52,28 @@
     motion.addEventListener('change', describeMotion);
   }
 
-  const toggle = document.querySelector('.homepage #home-popular-toggle');
-  const groups = document.getElementById('home-popular-groups');
-  if (!toggle || !groups) return;
+  const track = document.querySelector('.homepage #home-popular-track');
+  const previous = document.querySelector('.homepage [data-rail-direction="previous"]');
+  const next = document.querySelector('.homepage [data-rail-direction="next"]');
+  if (!track || !previous || !next || track.children.length < 2) return;
 
-  const label = toggle.querySelector('.home-popular-toggle-label');
-  const arrow = toggle.querySelector('.home-popular-toggle-arrow');
-
-  function setOpen(open) {
-    groups.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? 'Alt kategorileri kapat' : 'Tüm alt kategorileri gör';
-    arrow.textContent = open ? '↑' : '→';
+  function updateRailControls() {
+    const end = track.scrollWidth - track.clientWidth;
+    previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+    next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 1));
   }
 
-  toggle.addEventListener('click', () => setOpen(groups.hidden));
-  toggle.closest('.home-popular').addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || groups.hidden) return;
-    event.preventDefault();
-    event.stopPropagation();
-    setOpen(false);
-    toggle.focus();
-  });
+  for (const [button, direction] of [[previous, -1], [next, 1]]) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const [first, second] = track.children;
+      const cardStep = second.offsetLeft - first.offsetLeft;
+      track.scrollBy({ left: direction * cardStep, behavior: 'instant' });
+      updateRailControls();
+    });
+  }
+
+  track.addEventListener('scroll', updateRailControls, { passive: true });
+  new ResizeObserver(updateRailControls).observe(track);
+  updateRailControls();
 })();

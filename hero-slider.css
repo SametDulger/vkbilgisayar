@@ -1,0 +1,305 @@
+.homepage .sector-hero {
+  --hero-blue: var(--home-accent);
+  --sector-surface: #071a2e;
+  --sector-fade: 520ms;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #f7fbff;
+  background: radial-gradient(ellipse at 69% 57%, #103757, var(--sector-surface) 66%);
+  touch-action: pan-y pinch-zoom;
+}
+
+.sector-hero-photos {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 27%;
+  mask-image: linear-gradient(90deg, transparent, #000 18%);
+  pointer-events: none;
+}
+
+.sector-hero-photos::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, #071a2e, rgba(7, 26, 46, .96) 13%,
+    rgba(7, 26, 46, .65) 34%, rgba(7, 26, 46, .16) 57%, transparent 76%);
+  content: "";
+}
+
+.sector-hero-photo {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--sector-fade) ease, visibility 0s linear var(--sector-fade);
+}
+
+.sector-hero-photo.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.sector-hero-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.sector-hero-photo picture,
+.sector-hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sector-hero-photo img {
+  object-fit: cover;
+  object-position: 73% 52%;
+}
+
+.sector-hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  row-gap: 12px;
+  min-height: clamp(366px, 29vw, 420px);
+  padding-block: clamp(32px, 3vw, 43px) 13px;
+}
+
+.sector-hero-slides {
+  display: grid;
+  grid-row: 1;
+  width: min(51%, 600px);
+}
+
+.sector-hero-slide {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: none;
+}
+
+/* Only the incoming text moves. Both photos still crossfade independently. */
+.sector-hero-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 260ms ease-out, transform 260ms cubic-bezier(.2, .7, .3, 1);
+}
+
+.sector-hero-kicker {
+  margin: 0 0 11px;
+  color: #8adcff;
+  font-size: .75rem;
+  font-weight: var(--vk-heading-weight);
+  line-height: 1.3;
+  letter-spacing: .115em;
+  text-transform: uppercase;
+}
+
+.homepage .sector-hero-title {
+  margin: 0;
+  color: #f7fbff;
+  font-size: clamp(1.94rem, 2.85vw, 2.6rem);
+  font-weight: var(--vk-heading-weight);
+  line-height: 1.11;
+  letter-spacing: -.037em;
+  text-wrap: balance;
+}
+
+.sector-hero-lead {
+  max-width: 51ch;
+  margin: 13px 0 0;
+  color: #d9e8f7;
+  font-size: var(--vk-body-size);
+  line-height: 1.56;
+}
+
+.homepage .sector-hero .sector-hero-actions {
+  z-index: 2;
+  grid-row: 2;
+  gap: 8px 12px;
+  min-height: 0;
+  margin: 0;
+}
+
+.sector-hero-controls {
+  --hero-control-size: 38px;
+  --hero-dot-width: 27px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  grid-row: 4;
+  justify-self: center;
+  align-items: center;
+  padding: 3px;
+}
+
+.sector-hero-controls[hidden] {
+  display: none;
+}
+
+.sector-hero-dots {
+  display: flex;
+}
+
+.sector-hero-controls button {
+  display: grid;
+  min-inline-size: var(--hero-control-size);
+  block-size: var(--hero-control-size);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #edf7ff;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Keep the extra controls available to the keyboard while the row shows only indicators. */
+.sector-hero-controls > .sector-hero-control {
+  position: absolute;
+  inset-block-start: 3px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sector-hero-controls > [data-previous] {
+  inset-inline-end: 100%;
+}
+
+.sector-hero-controls > [data-next] {
+  inset-inline-start: 100%;
+}
+
+.sector-hero-controls > [data-rotation] {
+  inset-block: auto calc(100% + 4px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.sector-hero-controls > .sector-hero-control:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  background: #173953;
+}
+
+.sector-hero-controls button:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+.sector-hero-control svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sector-hero-rotation .sector-hero-pause,
+.sector-hero-rotation[data-rotation="playing"] .sector-hero-play {
+  display: none;
+}
+
+.sector-hero-rotation[data-rotation="playing"] .sector-hero-pause {
+  display: block;
+}
+
+.sector-hero-dots button {
+  min-inline-size: var(--hero-dot-width);
+}
+
+.sector-hero-dots button::before {
+  width: 9px;
+  height: 8px;
+  border: 1px solid #dfedf8;
+  border-radius: 999px;
+  background: #b9cbdc;
+  box-shadow: 0 1px 4px rgba(4, 17, 31, .35);
+  content: "";
+}
+
+.sector-hero-dots button:not([aria-current="true"]):is(:hover, :focus-visible)::before {
+  background-color: #fff;
+}
+
+.sector-hero-dots button[aria-current="true"]::before {
+  width: 16px;
+  border-color: #57d1ff;
+  background-color: #57d1ff;
+}
+
+@media (max-width: 1000px) {
+  .sector-hero-slides {
+    width: 60%;
+  }
+
+  .sector-hero-photos {
+    inset-inline-start: 28%;
+  }
+
+  .sector-hero-photos::after {
+    background: linear-gradient(90deg, #071a2e, rgba(7, 26, 46, .96) 19%,
+      rgba(7, 26, 46, .68) 42%, rgba(7, 26, 46, .14) 67%, transparent 85%);
+  }
+}
+
+@media (max-width: 699px) {
+  .homepage .sector-hero {
+    scroll-margin-block-start: 24px;
+  }
+
+  .sector-hero-content {
+    row-gap: 13px;
+    min-height: clamp(470px, 110vw, 505px);
+    padding-block: 25px 13px;
+  }
+
+  .sector-hero-slides {
+    width: 100%;
+  }
+
+  .sector-hero-photos {
+    inset: 37% 0 0;
+    mask-image: linear-gradient(180deg, transparent, #000 20%);
+  }
+
+  .sector-hero-photos::after {
+    background:
+      linear-gradient(90deg, rgba(7, 26, 46, .3), rgba(7, 26, 46, .11) 42%, transparent 78%),
+      linear-gradient(180deg, #071a2e, rgba(7, 26, 46, .95) 12%,
+        rgba(7, 26, 46, .51) 33%, transparent 60%);
+  }
+
+  .homepage .sector-hero-title {
+    max-width: 22ch;
+    font-size: clamp(1.69rem, 5.1vw, 2rem);
+    text-wrap: pretty;
+  }
+
+  .sector-hero-lead {
+    margin-block-start: 10px;
+    font-size: .875rem;
+  }
+
+  .sector-hero-controls {
+    --hero-control-size: 36px;
+    --hero-dot-width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sector-hero-photo,
+  .sector-hero-slide.is-active {
+    transform: none;
+    transition: none;
+  }
+}

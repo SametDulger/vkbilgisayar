@@ -1,0 +1,100 @@
+body.homepage {
+  --flow-navy: #071a2e;
+  --flow-service-edge: #091f36;
+  --flow-products-edge: #0b223a;
+  --flow-bridge: #6d879f;
+  --flow-light: #eff6ff;
+  --flow-lower-light: #eaf2fa;
+  --flow-footer: #06182b;
+}
+
+.homepage .site-header {
+  border-bottom-color: var(--flow-navy);
+  background: linear-gradient(180deg, #041325, var(--flow-navy));
+}
+
+.homepage .sector-hero {
+  background: radial-gradient(ellipse at 64% 57%, #103757, transparent 67%), var(--flow-navy);
+}
+
+.homepage .sector-hero::after {
+  --hero-bottom-fade: clamp(82px, 7.4vw, 112px);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--flow-navy), transparent clamp(32px, 5vw, 72px)),
+    linear-gradient(0deg, var(--flow-navy) 2px,
+      rgba(7, 26, 46, .97) calc(var(--hero-bottom-fade) * .10),
+      rgba(7, 26, 46, .72) calc(var(--hero-bottom-fade) * .34),
+      rgba(7, 26, 46, .3) calc(var(--hero-bottom-fade) * .63),
+      rgba(7, 26, 46, .08) calc(var(--hero-bottom-fade) * .83),
+      transparent var(--hero-bottom-fade));
+  pointer-events: none;
+  content: "";
+}
+
+.homepage .home-service-standards {
+  background: linear-gradient(180deg, var(--flow-navy), var(--flow-service-edge));
+}
+
+.homepage .home-activities {
+  background:
+    linear-gradient(180deg, var(--flow-service-edge), transparent 26%, transparent 70%, var(--flow-products-edge)),
+    radial-gradient(ellipse at 54% 45%, #113757, #091d33 78%);
+}
+
+.homepage .home-popular {
+  background: linear-gradient(
+    180deg,
+    var(--flow-products-edge),
+    #102d48 54%,
+    #17334d calc(100% - clamp(22px, 2.25vw, 32px)),
+    var(--flow-bridge)
+  );
+}
+
+.homepage .steps-band {
+  background: linear-gradient(
+    180deg,
+    var(--flow-bridge),
+    #c7d8e7 12px,
+    var(--flow-light) clamp(20px, 2.25vw, 32px),
+    var(--flow-light)
+  );
+}
+
+.homepage .catalog-banner-section {
+  background: var(--flow-light);
+}
+
+.homepage .catalog-banner {
+  background:
+    radial-gradient(ellipse at 24% 4%, rgba(56, 116, 173, .27), transparent 44%),
+    radial-gradient(ellipse at 97% 121%, rgba(31, 108, 193, .24), transparent 56%),
+    linear-gradient(112deg, #06182c, #0b233e 57%, #06192e);
+}
+
+.homepage .why-section {
+  background: linear-gradient(180deg, var(--flow-light), #f5f9fd 43%, var(--flow-lower-light));
+}
+
+.homepage .home-closing {
+  background: linear-gradient(
+    180deg,
+    var(--flow-lower-light),
+    #dce8f3 18%,
+    #a4b7cb 37%,
+    #4d6882 60%,
+    #102b46 84%,
+    var(--flow-footer)
+  );
+}
+
+.homepage .home-closing-panel {
+  background:
+    radial-gradient(ellipse at 73% 124%, rgba(25, 112, 207, .33), transparent 57%),
+    radial-gradient(ellipse at 4% -12%, rgba(55, 108, 153, .24), transparent 49%),
+    linear-gradient(110deg, #051426, #0b2541 57%, #081c33);
+}
+

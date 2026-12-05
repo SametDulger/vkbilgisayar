@@ -1,0 +1,269 @@
+.homepage .catalog-books {
+  perspective: 680px;
+  perspective-origin: 54% 44%;
+}
+
+.homepage .catalog-cover {
+  position: relative;
+  z-index: 1;
+  border-color: #466480;
+  border-inline-start-color: #264863;
+  box-shadow:
+    2px 2px 0 #122c41,
+    3px 4px 0 #66798a,
+    7px 14px 20px rgba(1, 9, 21, .52);
+  transform: translateX(8%) rotate(-8deg) rotateY(-13deg) scale(.94);
+  transform-origin: 64% 56%;
+}
+
+.homepage .catalog-spread {
+  position: relative;
+  border-color: #7c91a8;
+  border-radius: 4px 7px 7px 4px;
+  background: #a6b7c7;
+  box-shadow:
+    0 2px 0 #b5c2ce,
+    1px 4px 0 #677b8d,
+    5px 15px 22px rgba(1, 9, 21, .49);
+  transform: translateX(-2%) rotate(4deg) rotateX(24deg);
+  transform-origin: 50% 55%;
+}
+
+.homepage .catalog-spread::after {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 50%;
+  width: 13%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(4, 21, 42, .2) 48%, rgba(4, 21, 42, .26) 53%, transparent);
+  pointer-events: none;
+  content: "";
+}
+
+.homepage .sector-hero-photo img {
+  filter: saturate(.88) brightness(.94);
+}
+
+.homepage .sector-hero-photo-overview img {
+  object-position: 78% 57%;
+  filter: none;
+}
+
+@media (min-width: 700px) {
+  .homepage .sector-hero-photo-overview {
+    mask-image:
+      linear-gradient(90deg, transparent 28%, rgba(0, 0, 0, .14) 41%, #000 58%),
+      linear-gradient(180deg, transparent 22%, rgba(0, 0, 0, .74) 63%, #000 82%);
+  }
+}
+
+@media (min-width: 1001px) {
+  .homepage .sector-hero-photo-overview {
+    overflow: clip;
+  }
+
+  .homepage .sector-hero-photo-overview img {
+    transform: scale(1.08);
+    transform-origin: 78% 51%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .homepage .sector-hero-photo-overview img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 699px) {
+  .homepage .sector-hero-photo-overview picture {
+    height: 79%;
+    margin-block-start: clamp(67px, 117px - 9vw, 89px);
+    mask-image: linear-gradient(180deg, transparent, #000 28%);
+  }
+
+  .homepage .sector-hero-photo-overview img {
+    object-position: 90% 45%;
+  }
+}
+
+.homepage .sector-hero-photo--industry {
+  --sector-wall-midpoint: 39%;
+  --sector-wall-clear: 61%;
+  --sector-frame-position: 78% 22%;
+  --sector-mobile-wall-edge: clamp(0px, 90vw - 235px, 38vw);
+  --sector-mobile-offset: clamp(110px, 174px - 14vw, 130px);
+}
+
+.homepage .sector-hero-photo--retail {
+  --sector-frame-position: 90% 29%;
+  --sector-mobile-frame-position: 100% 18%;
+  --sector-mobile-height: 78%;
+  --sector-mobile-wall-edge: clamp(0px, 100vw - 274px, 34vw);
+  --sector-mobile-offset: clamp(108px, 171px - 12vw, 133px);
+}
+
+.homepage .sector-hero-photo--education {
+  --sector-wall-midpoint: 28%;
+  --sector-wall-clear: 42%;
+  --sector-frame-position: 24% 42%;
+  --sector-mobile-frame-position: 64% 20%;
+  --sector-mobile-wall-edge: clamp(8px, 33vw - 85px, 128px);
+  --sector-mobile-offset: clamp(78px, 160px - 18vw, 103px);
+}
+
+.homepage .sector-hero-photo--restaurant {
+  --sector-frame-position: 83% 19%;
+  --sector-mobile-frame-position: 84% 18%;
+  --sector-mobile-wall-edge: clamp(0px, 84vw - 252px, 28.3vw);
+  --sector-mobile-offset: clamp(104px, 177px - 13vw, 136px);
+}
+
+.homepage .sector-hero-photo--health {
+  --sector-wall-midpoint: 47%;
+  --sector-wall-opacity: .06;
+  --sector-wall-clear: 61%;
+  --sector-mobile-wall-clearance: 48px;
+  --sector-frame-position: 78% 53%;
+  --sector-mobile-frame-position: 84% 36%;
+  --sector-mobile-wall-edge: clamp(0px, 84vw - 169px, 46.8vw);
+  --sector-mobile-offset: clamp(63px, 134px - 16vw, 86px);
+}
+
+.homepage :is(.sector-hero-photo--office, .sector-hero-photo--industry, .sector-hero-photo--retail,
+  .sector-hero-photo--education, .sector-hero-photo--health, .sector-hero-photo--restaurant) {
+  mask-image: linear-gradient(90deg, transparent 20%,
+    rgba(0, 0, 0, var(--sector-wall-opacity, .2)) var(--sector-wall-midpoint, 34%),
+    #000 var(--sector-wall-clear, 58%));
+}
+
+.homepage :is(.sector-hero-photo--office, .sector-hero-photo--industry, .sector-hero-photo--retail,
+  .sector-hero-photo--education, .sector-hero-photo--health, .sector-hero-photo--restaurant) img {
+  object-position: var(--sector-frame-position, 78% 46%);
+  filter: none;
+}
+
+@media (max-width: 699px) {
+  .homepage :is(.sector-hero-photo--office, .sector-hero-photo--industry, .sector-hero-photo--retail,
+    .sector-hero-photo--education, .sector-hero-photo--health, .sector-hero-photo--restaurant) {
+    mask-image: none;
+  }
+
+  .homepage :is(.sector-hero-photo--office, .sector-hero-photo--industry, .sector-hero-photo--retail,
+    .sector-hero-photo--education, .sector-hero-photo--health, .sector-hero-photo--restaurant) img {
+    /* Keep the fade within the dark space as each scene is cropped. */
+    --wall-edge: var(--sector-mobile-wall-edge, clamp(0px, 90vw - 255px, 34vw));
+    height: var(--sector-mobile-height, 86%);
+    margin-block-start: var(--sector-mobile-offset, clamp(74px, 154px - 18vw, 98px));
+    object-position: var(--sector-mobile-frame-position, 90% 36%);
+    mask-image:
+      linear-gradient(180deg, transparent, #000 30%),
+      linear-gradient(90deg, transparent max(0px, var(--wall-edge) - 28px),
+        rgba(0, 0, 0, var(--sector-wall-opacity, .18)) calc(var(--wall-edge) + 5px),
+        #000 calc(var(--wall-edge) + var(--sector-mobile-wall-clearance, 58px)));
+    mask-composite: intersect;
+  }
+}
+
+.homepage .sector-hero-photo--device img {
+  width: min(100%, clamp(380px, 53vw, 760px));
+  margin-inline-start: auto;
+  object-position: 50% 42%;
+  mask-image: linear-gradient(90deg, transparent, #000 27%);
+}
+
+@media (max-width: 699px) {
+  .homepage .sector-hero-photo--device img {
+    width: 100%;
+    mask-image: none;
+  }
+}
+
+.homepage .home-activity-card[href$="#baski-sarf"] {
+  --activity-photo: url("assets/images/v2-onayli/faaliyet-baski.webp");
+}
+
+.homepage .home-activity-card[href$="#bilgisayar-mobil"] {
+  --activity-photo: url("assets/images/v2-rev111/faaliyet-bilgisayar-kadraj.webp");
+}
+
+.homepage .home-activity-card[href$="#ag-haberlesme"] {
+  --activity-photo: url("assets/images/v2-onayli/faaliyet-ag.webp");
+}
+
+.homepage .home-activity-card[href$="#yazilim-veri"] {
+  --activity-photo: url("assets/images/v2-onayli/faaliyet-yazilim-veri.webp");
+}
+
+.homepage .home-activity-card[href$="#ofis-sunum"] {
+  --activity-photo: url("assets/images/v2-rev111/faaliyet-toplanti-ekrani.webp");
+}
+
+.homepage .home-activity-card[href$="#guvenlik-satis"] {
+  --activity-photo: url("assets/images/v2-onayli/faaliyet-guvenlik-pos.webp");
+}
+
+.homepage .sector-hero-photo--rev111 img {
+  object-position: center;
+}
+
+@media (max-width: 699px) {
+  .homepage .sector-hero-photo--montage img {
+    object-fit: contain;
+    object-position: center 78%;
+  }
+}
+
+.homepage .home-activity-card[href$="#bilgisayar-mobil"]::before {
+  background-position: 62% center;
+}
+
+.homepage .home-activity-card[href$="#ofis-sunum"]::before {
+  background-position: 18% center;
+}
+
+.homepage .home-popular-studio {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1.75;
+  background: radial-gradient(ellipse at 50% 85%, #eaf0f6, #f9fbfd 71%);
+}
+
+.homepage .home-popular-chip .home-popular-studio img {
+  position: absolute;
+  left: 11%;
+  bottom: 12%;
+  width: 78%;
+  height: 76%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 2px 2px rgba(17, 36, 57, .27));
+}
+
+.homepage .home-popular-chip .home-popular-studio--pair img:first-child {
+  left: 6%;
+  width: 63%;
+}
+
+.homepage .home-popular-chip .home-popular-studio--pair img + img {
+  left: 59%;
+  bottom: 10%;
+  width: 33%;
+  height: 70%;
+}
+
+.homepage .home-popular-chip .home-popular-studio--computer img + img {
+  left: 54%;
+  width: 40%;
+}
+
+.homepage .home-popular-chip .home-popular-studio--pos img:first-child {
+  left: 12%;
+  width: 57%;
+}
+
+.homepage .home-popular-chip .home-popular-studio--pos img + img {
+  left: 57%;
+  height: 67%;
+}

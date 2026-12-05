@@ -1,0 +1,194 @@
+/* Ürün dizini ve ana sayfadaki dizin bağlantısı. */
+.inner-page .product-directory {
+  background: #edf4fb;
+}
+
+.product-directory [hidden] {
+  display: none;
+}
+
+.directory-panel {
+  padding: clamp(16px, 3vw, 42px);
+  border: 1px solid #d5e1ee;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.directory-heading h2,
+.directory-group h3 {
+  margin: 0;
+  color: #092340;
+  line-height: 1.2;
+}
+
+.directory-heading h2 {
+  font-size: clamp(1.55rem, 1.1rem + 1.35vw, 2.15rem);
+  letter-spacing: -.035em;
+}
+
+.directory-heading p,
+.directory-unmatched > p {
+  margin: 8px 0 0;
+  color: #34516b;
+}
+
+.directory-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  margin-block-start: clamp(18px, 2vw, 26px);
+}
+
+.directory-controls label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #102b45;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.directory-controls input,
+.directory-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #a6bcd2;
+  border-radius: 8px;
+  background: #fbfdff;
+  color: #102b45;
+  font: inherit;
+}
+
+.directory-controls button {
+  min-height: 44px;
+}
+
+.directory-status {
+  margin-block: 14px 6px;
+  color: #34516b;
+  font-size: .9rem;
+}
+
+.directory-group {
+  padding-block: 20px;
+  border-block-start: 1px solid #dce7f0;
+}
+
+.directory-group:last-child {
+  padding-block-end: 0;
+}
+
+.directory-group h3 {
+  font-size: clamp(1.05rem, .96rem + .4vw, 1.24rem);
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.directory-entry > a,
+.directory-entry-unlinked {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #dae5f1;
+  border-radius: 8px;
+  background: #f5f9fd;
+  color: #102b45;
+  font-size: .91rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.directory-entry > a {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.directory-entry > a:hover {
+  border-color: #6499cc;
+  background: #eaf4ff;
+}
+
+.directory-entry a:focus-visible,
+.directory-controls :is(input, select, button):focus-visible {
+  outline: 2px solid #065bb7;
+  outline-offset: 2px;
+}
+
+.directory-entry-arrow {
+  flex: none;
+  color: #115ca3;
+}
+
+.directory-entry-unlinked {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  background: #f8fafc;
+}
+
+.directory-entry-unlinked small {
+  color: #415974;
+  font-size: .8rem;
+}
+
+.directory-empty {
+  padding: 14px;
+  border-radius: 8px;
+  background: #edf4fb;
+  color: #102b45;
+}
+
+.homepage .featured-product-placeholder {
+  display: grid;
+  place-items: center;
+  color: #4b627a;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.homepage .featured-directory-link {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+.homepage .featured-directory-link .button {
+  border-color: #81a5c9;
+  background: #102c48;
+  color: #fff;
+}
+
+.homepage .featured-directory-link .button:hover,
+.homepage .featured-directory-link .button:focus-visible {
+  border-color: #81c7ef;
+  background: #17466d;
+}
+
+@media (max-width: 1000px) {
+  .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 660px) {
+  .directory-controls,
+  .directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .directory-controls button {
+    justify-self: start;
+  }
+}
