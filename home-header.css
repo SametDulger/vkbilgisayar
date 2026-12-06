@@ -552,3 +552,30 @@
     transition: none;
   }
 }
+
+.site-header .header-whatsapp {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .site-header .header-whatsapp {
+    display: inline-grid;
+    flex: 0 0 44px;
+    inline-size: 44px;
+    block-size: 44px;
+    place-items: center;
+    margin-inline-end: 6px;
+    border-radius: 8px;
+    color: #169d62;
+  }
+
+  .site-header .header-whatsapp svg {
+    inline-size: 24px;
+    block-size: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

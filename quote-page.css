@@ -350,24 +350,44 @@
   font-size: var(--vk-label-size);
 }
 
-.quote-page .quote-contact-links {
+.quote-page .quote-alternate .quote-contact-links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 17px;
+  gap: 8px;
+  margin-block-start: 9px;
 }
 
-.quote-page .quote-contact-links a {
+.quote-page .quote-alternate .quote-contact-links > a {
   display: inline-flex;
-  min-height: 44px;
   align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 6px 7px;
+  border: 1px solid #9bb8d7;
+  border-radius: 8px;
+  background: #fff;
   color: #205a90;
   font-size: var(--vk-label-size);
   font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.quote-page .quote-contact-links a:hover:not([aria-disabled="true"]) {
+.quote-page .quote-alternate .quote-contact-links svg {
+  flex: 0 0 16px;
+  inline-size: 16px;
+  block-size: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quote-page .quote-alternate .quote-contact-links > a:hover:not([aria-disabled="true"]) {
+  border-color: #659bd2;
+  background: #f0f7ff;
   color: #064d9f;
 }
 
