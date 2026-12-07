@@ -579,3 +579,88 @@
     stroke-linejoin: round;
   }
 }
+
+/* Show the existing product groups link when scripts cannot open its menu. */
+@media (scripting: none) {
+  :is(.homepage, .corporate-page, .inner-page) .site-header .menu-toggle,
+  #primary-navigation :is(.dropdown-trigger, .dropdown-section) {
+    display: none;
+  }
+
+  #primary-navigation .nav-dropdown,
+  .site-header #primary-navigation .nav-dropdown #product-menu.dropdown-menu {
+    display: contents;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Keep the existing main links available in the collapsed layout without scripts. */
+@media (max-width: 1279px) and (scripting: none) {
+  :is(.homepage, .corporate-page, .inner-page) .site-header {
+    position: relative;
+  }
+
+  :is(.homepage, .corporate-page, .inner-page) .site-header .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-header #primary-navigation {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+    grid-column: 1 / -1;
+    grid-row: 3;
+    order: 4;
+    flex: 0 0 100%;
+    width: 100%;
+    max-height: none;
+    margin-block: 4px 8px;
+    padding: 4px;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  #primary-navigation #product-menu .dropdown-all {
+    display: flex;
+    grid-column: auto;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 43px;
+    margin: 0;
+    padding: 4px 10px;
+    text-align: start;
+  }
+}
+
+@media (width > 1279px) and (scripting: none) {
+  #primary-navigation #product-menu .dropdown-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--vk-header-ink);
+    background: transparent;
+    font-size: clamp(13px, 1vw, 14px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.018em;
+    white-space: nowrap;
+  }
+
+  #primary-navigation #product-menu .dropdown-all:hover {
+    background: var(--vk-header-hover);
+  }
+}
+
+@media (1279px < width <= 1399px) and (scripting: none) {
+  #primary-navigation #product-menu .dropdown-all {
+    max-inline-size: 140px;
+    text-align: center;
+    white-space: normal;
+  }
+}
